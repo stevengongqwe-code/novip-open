@@ -12,6 +12,10 @@ updates:
       time: "04:00"
       timezone: "Asia/Shanghai"
     open-pull-requests-limit: 5
+    # 屏蔽未经充分测试的 major 破坏性大版本，保持与构建链兼容
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     # 对开发环境依赖进行分组，减少 PR 碎片化与 CI 分钟浪费
     groups:
       dev-dependencies:
