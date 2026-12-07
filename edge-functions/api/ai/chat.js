@@ -63,8 +63,9 @@ function permitted(request) {
     try {
       const originHost = new URL(origin).hostname;
       const requestHost = new URL(request.url).hostname;
-      // 允许本地开发与生产域名
-      if (originHost !== requestHost && !originHost.endsWith('novip.site') && originHost !== 'localhost' && originHost !== '127.0.0.1') {
+      // 允许本地开发与生产域名（严格匹配主域或子域名，防止 evilnovip.site 绕过）
+      const isNovipDomain = originHost === 'novip.site' || originHost.endsWith('.novip.site');
+      if (originHost !== requestHost && !isNovipDomain && originHost !== 'localhost' && originHost !== '127.0.0.1') {
         return false;
       }
     } catch {
@@ -146,6 +147,11 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
+  // 校验自定义 model 参数，防止路径注入或异常类型
+  if (model !== undefined && (typeof model !== 'string' || !/^[a-zA-Z0-9._-]{1,64}$/.test(model))) {
+    return json({ ok: false, error: 'INVALID_MODEL', message: '模型标识格式不合法' }, 400);
+  }
+
   // 模型版本自动对齐：向后兼容 gemini-1.5-flash 与 2.0，默认映射至免限流高可用的 gemini-flash-lite-latest
   const targetModel = (!model || model === 'gemini-1.5-flash' || model === 'gemini-2.0-flash')
     ? 'gemini-flash-lite-latest'
@@ -185,7 +191,9 @@ export async function onRequestPost({ request, env }) {
           parts: [{ text: NOVIP_SYSTEM_PROMPT }],
         },
         generationConfig: {
-          temperature: typeof temperature === 'number' ? Math.max(0, Math.min(1, temperature)) : 0.7,
+          temperature: typeof temperature === 'number' && Number.isFinite(temperature)
+            ? Math.max(0, Math.min(1, temperature))
+            : 0.7,
           maxOutputTokens: 2048,
         },
       }),

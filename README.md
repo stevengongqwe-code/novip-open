@@ -2,21 +2,27 @@
 
 **大学生，别花冤枉钱。**
 
-[在线体验 NOVIP](https://novip.site) · [查看工具库](https://novip.site/) · [反馈与功能建议](https://novip.site/)
+[在线体验 NOVIP](https://novip.site) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
-NOVIP 是面向大学生日常学习与校园生活的免费工具站，基于 **React / TypeScript / Vite**。主打 **无需强制登录、不加下载水印、尽量在浏览器本地完成文件处理**。
+NOVIP 是面向大学生日常学习与校园生活的免费工具站（NOVIP 2.0 公开源码快照），基于 **React / TypeScript / Vite**。主打 **无需强制登录、不加下载水印、尽量在浏览器本地完成文件处理**。
 
-> **版本说明：** 当前仓库源码注册了 **72 个公开工具入口**（NOVIP 2.0 代码）。生产站点可能因手动部署及 CDN 缓存仍显示旧版，**代码合并成功不代表 novip.site 已经上线**。
+> **版本与站点说明：** 当前仓库源码 `src/tools/registry.ts` 共注册了 **74 个入口**（包含 **72 个 `/tools/*` 工具页**、`/nav` 大学生导航与 `/verify` 体检门户）。生产站点可能因手动部署及 CDN 缓存存在时间差，**源码合并并不等同于 `novip.site` 已自动更新**。
 
-## 可以做什么
+---
 
-- **文件与 PDF：** 合并/拆分 PDF、压缩、按页处理、格式转换、课程资料整理。
-- **图片与报名：** 一寸/二寸报名照、换底色、图片精准压缩到目标 KB、A4 证件拼版。
-- **学习与写作：** 手写模拟、论文和课程 PPT、引用处理、课程表、错题复习。
-- **校园计算：** GPA 与期末成绩反推、生活费预算、实习工时、考试倒计时。
-- **日常效率：** 任务四象限、番茄钟、论文答辩测速等。
+## 核心功能矩阵
 
-实际可用功能和处理边界以每个工具页面的说明为准。部分在线或 AI 功能可能需要网络；请勿把“多数文件功能本地处理”误解为所有服务均离线运行。
+| 分类 | 代表工具与能力 | 处理方式 |
+|---|---|---|
+| **文件与 PDF** | PDF 合并/拆分、压缩、裁剪、加页码/水印、元数据清理、Word/PPT/图片互转、PPTX 瘦身与图片提取、批量文件整理 | 浏览器本地处理为主（Optional LibreOffice 后端独立部署） |
+| **图片与报名** | 一寸/二寸报名照、证件照体检诊断、纯端侧换底色、图片精准压缩到指定 KB、A4 证件拼版、长图拼接、图片防盗水印、扫描件增强、批量 OCR | 浏览器 Canvas / Tesseract.js 本地处理 |
+| **学习与写作** | 手写模拟生成、课程表排课与 ICS 导出、请假理由助手、开题/答辩 PPT 大纲生成、论文格式检查、GB/T 7714 参考文献排版、Mermaid 流程图 | 浏览器本地引擎 |
+| **校园计算** | GPA 与平时分反推、保研综测、考研估分、宿舍电费/限电、实习个税、助学贷款、班费与 AA 分账、体测成绩、考试倒计时 | 纯前端计算 |
+| **开发者与效率** | 开发者编码/哈希工具箱、时间戳转换、文本整理、二维码生成与解码、网页转 Android APK 工程、大学生官方导航、功能许愿池 | 纯前端 + 可选 EdgeOne AI 代理 |
+
+实际可用功能和处理边界以每个工具页面的说明为准。部分在线或 AI 功能可能需要网络；请勿将“多数文件功能本地处理”误解为所有服务均完全离线运行。
+
+---
 
 ## 真机尺寸截图（网页原生截图）
 
@@ -27,34 +33,92 @@ NOVIP 是面向大学生日常学习与校园生活的免费工具站，基于 *
   <img src="docs/screenshots/mobile-timetable.png" alt="NOVIP 手机课程表" width="240" />
 </p>
 
-- [完整电脑端展示](docs/screenshots/desktop-timetable.png)
-- [完整手机端展示](docs/screenshots/mobile-grades.png)
-- [截图制作说明](docs/SHOWCASE-SCREENSHOTS.md)（支持重新自动截取，生成 GitHub Actions ZIP 产物）
+<details>
+<summary>查看更多桌面与移动端实机截图</summary>
 
-## 本地开发
+- [桌面端：PDF 处理工具](docs/screenshots/desktop-pdf.png)
+- [桌面端：大学课程表](docs/screenshots/desktop-timetable.png)
+- [桌面端：成绩与 GPA 计算](docs/screenshots/desktop-grades.png)
+- [桌面端：报名照制作](docs/screenshots/desktop-photo.png)
+- [移动端：成绩与 GPA 计算](docs/screenshots/mobile-grades.png)
+- [移动端：PDF 处理工具](docs/screenshots/mobile-pdf.png)
+- [移动端：报名照制作](docs/screenshots/mobile-photo.png)
+- [截图采集与复现说明](docs/SHOWCASE-SCREENSHOTS.md)
+
+</details>
+
+---
+
+## 技术栈与架构概览
+
+| 层级 | 核心技术 | 说明 |
+|---|---|---|
+| **前端框架** | React 19、TypeScript 5、Vite 6 | 路由按需拆包，内置 ES5 启动兜底保护（`index.html`） |
+| **端侧引擎** | `pdfjs-dist`、`pdf-lib`、`@pdfme/*`、`tesseract.js`、`xlsx`、`docx`、`pptxgenjs`、`jspdf`、`mermaid` | PDF 渲染/编辑、OCR、表格与 Office 生成均在端侧运行 |
+| **边缘函数（可选）** | EdgeOne Pages Functions（`edge-functions/api/`） | 提供同域限流 AI 对话代理与匿名轻量统计聚合 |
+| **保真后端（可选）** | FastAPI + LibreOffice（`backend/`） | 独立容器化转换服务，含宏/外部实体/DDE 拦截与资源限制 |
+| **质量门禁** | Node `--test`、ESLint 10、`tsc -b`、Gitleaks、SEO 预渲染校验 | 覆盖单元测试、Edge 函数测试、构建及深链 SEO 校验 |
+
+### 目录结构
+
+```text
+novip-open/
+├── src/
+│   ├── App.tsx                  # 主应用壳与路由分发
+│   ├── tools/                   # 70+ 工具页面与 *-core.ts 纯逻辑模块
+│   ├── features/id-photo/       # 报名照裁剪、换底与体检核心
+│   ├── conversion/              # PDF / Office / 图片转换引擎
+│   ├── i18n/                    # 中英双语支持
+│   ├── analytics/               # 隐私友好本地与匿名统计模块
+│   └── motion/                  # 动效原语与无障碍交互组件
+├── edge-functions/api/          # 可选 EdgeOne 边缘接口（AI 代理 / 统计）
+├── backend/                     # 可选 FastAPI + LibreOffice 容器化保真服务
+├── scripts/                     # 资源恢复、OCR/PDF.js 准备、SEO 生成与校验脚本
+├── tests/                       # Node 原生测试套件（*.test.ts / analytics.test.mjs）
+└── docs/                        # 构建指南、功能矩阵、验收文档与实机截图
+```
+
+---
+
+## 快速启动与验证
+
+### 1. 仅拉取构建必需的 `xlsx` 并运行开发/测试
 
 ```bash
 git clone https://github.com/stevengongqwe-code/novip-open.git
 cd novip-open
-node scripts/recover-assets.mjs
+node scripts/recover-assets.mjs --only=vendor
 npm ci
 npm run dev
 ```
 
-**注意：** 部分第三方资产和品牌素材并未提交到仓库。`package.json` 通过 `file:vendor/xlsx-0.20.3.tgz` 引用 SheetJS，而 `vendor/` 与 `public/` 下的生产字体、Logo、作者二维码都不在本快照内，所以**直接 `npm ci` 会失败**。正式构建前请先查看 [可复现构建说明](docs/BUILD.md)，用 `scripts/recover-assets.mjs` 补齐必要资产，再运行 `npm run typecheck`、`npm test` 和 `npm run build`。
+### 2. 运行全套工程检查（与 GitHub Actions CI 对齐）
 
-**构建状态说明：** 本公开快照在发布时**没有**执行完整构建（缺上述资产，补齐需联网下载第三方 CDN 文件与本站生产静态资源），因此这里不声明构建已通过。`docs/BUILD.md` 记录的是构建链与已知缺口，不是构建成功证明。
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:analytics
+node scripts/prepare-pdfjs.mjs
+npm run build
+npm run verify:seo
+python3 -m py_compile backend/service.py
+```
 
-## 隐私、安全和部署
-
-文件处理默认优先使用浏览器本地能力；上传文件前请阅读目标工具的隐私说明。安全问题不建议公开发布可利用细节或真实凭证。
-
-本仓库是**不含历史提交的源码快照**：线上生产站点的部署配置、CI 部署凭据与开发历史都留在私有开发仓中，不在本仓库内，本仓库也无法触发生产部署。部署到自己的环境需要自行准备托管与配置，参见 [构建说明](docs/BUILD.md)。
-
-## License
-
-本项目仓库包含 [MIT License](LICENSE)。品牌名称、Logo 和第三方素材的权利请分别核对适用说明及第三方许可文件。
+> **资产回收说明：** 部分第三方资产和品牌素材未提交到仓库（`package.json` 通过 `file:vendor/xlsx-0.20.3.tgz` 引用 SheetJS，而生产字体、Logo、作者二维码需通过 `node scripts/recover-assets.mjs` 从白名单源按 `package-lock.json` 的 `sha512` 校验回收），因此**直接运行 `npm ci` 会失败**。完整静态构建与发布门禁（`node scripts/verify-build.mjs dist`）流程请参阅 [docs/BUILD.md](docs/BUILD.md)。
 
 ---
 
-如果 NOVIP 对你有帮助，欢迎给公开的源码仓库一个 **Star**，或者提出一个大学生活里真正需要的工具。
+## 隐私、安全和部署
+
+- 文件处理默认优先使用浏览器本地能力；上传文件前请阅读对应工具页面的隐私说明。
+- 本仓库是**不含历史提交的源码快照**：线上生产站点的部署配置、CI 部署凭据与开发历史保留在私有开发仓中，本仓库不直接触发生产部署。部署到自有托管环境请参见 [docs/BUILD.md](docs/BUILD.md) 与 [backend/README.md](backend/README.md)。
+- 安全边界与漏洞反馈请查看 [SECURITY.md](SECURITY.md)。
+
+## License
+
+本项目应用代码采用 [MIT License](LICENSE) 开源。`public/fonts/` 下的字体二进制文件按 SIL OFL 1.1 等各自协议单独许可，第三方组件许可清单见 [public/third-party-notices.txt](public/third-party-notices.txt) 与 [public/fonts/NOTICE.txt](public/fonts/NOTICE.txt)。
+
+---
+
+如果 NOVIP 对你有帮助，欢迎给公开源码仓库一个 **Star**，或通过 [CONTRIBUTING.md](CONTRIBUTING.md) 提交改进与需求建议。

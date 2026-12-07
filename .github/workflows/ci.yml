@@ -61,6 +61,12 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Analytics tests
+        run: npm run test:analytics
+
+      - name: Backend Python syntax check
+        run: python3 -m py_compile backend/service.py
+
       # 手动管线：应用运行时从 /pdfjs/cmaps、/pdfjs/standard_fonts、/pdfjs/wasm 加载
       - name: Prepare pdf.js assets
         run: node scripts/prepare-pdfjs.mjs

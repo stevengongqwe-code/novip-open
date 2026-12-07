@@ -166,4 +166,46 @@ describe('EdgeOne 边缘函数 · NOVIP AI 直连网关 (edge-functions/api/ai/c
     const data = await res.json();
     assert.strictEqual(data.error, 'FORBIDDEN');
   });
+
+  it('08. onRequestPost 拦截仿冒后缀域名 evilnovip.site 并放行合法子域名', async () => {
+    const evilReq = new Request('https://novip.site/api/ai/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'origin': 'https://evilnovip.site',
+      },
+      body: JSON.stringify({ query: 'Ping' }),
+    });
+    const evilRes = await onRequestPost({ request: evilReq, env: {} });
+    assert.strictEqual(evilRes.status, 403);
+    assert.strictEqual((await evilRes.json()).error, 'FORBIDDEN');
+
+    const subReq = new Request('https://novip.site/api/ai/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'origin': 'https://preview.novip.site',
+      },
+      body: JSON.stringify({ query: 'Ping' }),
+    });
+    const subRes = await onRequestPost({ request: subReq, env: {} });
+    assert.strictEqual(subRes.status, 200);
+    assert.strictEqual((await subRes.json()).ok, true);
+  });
+
+  it('09. onRequestPost 拒绝非法格式的 model 参数', async () => {
+    const req = new Request('https://novip.site/api/ai/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'origin': 'https://novip.site',
+      },
+      body: JSON.stringify({ query: '你好', model: '../evil/model' }),
+    });
+
+    const res = await onRequestPost({ request: req, env: { GEMINI_API_KEY: 'test_server_key' } });
+    assert.strictEqual(res.status, 400);
+    const data = await res.json();
+    assert.strictEqual(data.error, 'INVALID_MODEL');
+  });
 });

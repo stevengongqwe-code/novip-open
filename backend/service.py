@@ -10,7 +10,7 @@ MAX_INFLATED=80*1024*1024
 TIMEOUT=90
 SOFFICE=os.environ.get('SOFFICE_BIN','soffice')
 app=FastAPI(title='Office conversion',docs_url=None,redoc_url=None)
-origins=os.environ.get('ALLOWED_ORIGINS','https://zhijian-handwrite.stevengongqwe.chatgpt.site').split(',')
+origins=[o.strip() for o in os.environ.get('ALLOWED_ORIGINS','https://novip.site').split(',') if o.strip()]
 app.add_middleware(CORSMiddleware,allow_origins=origins,allow_methods=['POST','GET'],allow_headers=['Content-Type'])
 lock=asyncio.Lock()
 requests_by_ip={}
