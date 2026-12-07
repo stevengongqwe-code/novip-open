@@ -37,7 +37,7 @@
     "pdfjs-dist": "^6.2.108",
     "pptxgenjs": "^4.0.1",
     "qrcode": "^1.5.4",
-    "react": "^19.1.0",
+    "react": "^19.3.1",
     "react-dom": "^19.1.0",
     "tesseract.js": "^6.0.1",
     "xlsx": "file:vendor/xlsx-0.20.3.tgz"
@@ -57,7 +57,7 @@
     "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^22.0.0",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.1.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.5.0",
     "eslint": "^10.12.0",
