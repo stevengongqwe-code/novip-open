@@ -4,6 +4,8 @@
 
 [在线体验 NOVIP](https://novip.site) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
+**常用场景专题（线上站）**：[PDF 合并与打印](https://novip.site/guides/hub-pdf) · [报名证件照压缩](https://novip.site/guides/hub-photo) · [论文排版与参考文献](https://novip.site/guides/hub-thesis) · [期末备考与算分](https://novip.site/guides/hub-exam)
+
 NOVIP 是面向大学生日常学习与校园生活的免费工具站（NOVIP 2.0 公开源码快照），基于 **React / TypeScript / Vite**。主打 **无需强制登录、不加下载水印、尽量在浏览器本地完成文件处理**。
 
 > **版本与站点说明：** 当前仓库源码 `src/tools/registry.ts` 共注册了 **74 个入口**（包含 **72 个 `/tools/*` 工具页**、`/nav` 大学生导航与 `/verify` 体检门户）。生产站点可能因手动部署及 CDN 缓存存在时间差，**源码合并并不等同于 `novip.site` 已自动更新**。
