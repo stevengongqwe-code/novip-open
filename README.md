@@ -1,28 +1,45 @@
-# NOVIP · 大学生免费工具箱
+# NOVIP（No VIP）· 大学生免费工具箱
 
 **大学生，别花冤枉钱。**
 
-[在线体验 NOVIP](https://novip.site) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
+[在线体验 NOVIP](https://novip.site) · [英文版](https://novip.site/en) · [安全与联网边界](https://novip.site/security) · [关于与常见问题](https://novip.site/about) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
 **常用场景专题（线上站）**：[PDF 合并与打印](https://novip.site/guides/hub-pdf) · [报名证件照压缩](https://novip.site/guides/hub-photo) · [论文排版与参考文献](https://novip.site/guides/hub-thesis) · [期末备考与算分](https://novip.site/guides/hub-exam)
 
-NOVIP 是面向大学生日常学习与校园生活的免费工具站（NOVIP 2.0 公开源码快照），基于 **React / TypeScript / Vite**。主打 **无需强制登录、不加下载水印、尽量在浏览器本地完成文件处理**。
+NOVIP 是由 **龚锐恺（stevengong）** 创立与维护的大学生免费在线工具平台（覆盖 Web、Android 与微信小程序），基于 **React / TypeScript / Vite**。线上站 `novip.site` 目前提供 **约 100 个** 免费、免登录、无水印的常用工具，文件内容默认在浏览器内存中本地处理。
 
-> **版本与站点说明：** 当前仓库源码 `src/tools/registry.ts` 共注册了 **74 个入口**（包含 **72 个 `/tools/*` 工具页**、`/nav` 大学生导航与 `/verify` 体检门户）。生产站点可能因手动部署及 CDN 缓存存在时间差，**源码合并并不等同于 `novip.site` 已自动更新**。
+> **名称消歧**：NOVIP（`novip.site`）是面向大学生的免费在线实用工具箱，**不是同名服装潮牌，也不是旧版视频解析、破解或去广告软件**。
+>
+> **版本与站点说明**：本仓库（`novip-open`）为不含历史提交的公开源码快照（当前快照 `src/tools/registry.ts` 注册了 74 个入口，含 72 个 `/tools/*` 工具页、`/nav` 与 `/verify`）。生产站点 `novip.site` 已持续迭代至约 100 个工具；源码合并并不等同于线上站自动更新。
 
 ---
 
-## 核心功能矩阵
+## 核心功能矩阵（线上常用入口）
 
-| 分类 | 代表工具与能力 | 处理方式 |
+| 分类 | 代表工具与线上路径 | 处理方式 |
 |---|---|---|
-| **文件与 PDF** | PDF 合并/拆分、压缩、裁剪、加页码/水印、元数据清理、Word/PPT/图片互转、PPTX 瘦身与图片提取、批量文件整理 | 浏览器本地处理为主（Optional LibreOffice 后端独立部署） |
-| **图片与报名** | 一寸/二寸报名照、证件照体检诊断、纯端侧换底色、图片精准压缩到指定 KB、A4 证件拼版、长图拼接、图片防盗水印、扫描件增强、批量 OCR | 浏览器 Canvas / Tesseract.js 本地处理 |
-| **学习与写作** | 手写模拟生成、课程表排课与 ICS 导出、请假理由助手、开题/答辩 PPT 大纲生成、论文格式检查、GB/T 7714 参考文献排版、Mermaid 流程图 | 浏览器本地引擎 |
-| **校园计算** | GPA 与平时分反推、保研综测、考研估分、宿舍电费/限电、实习个税、助学贷款、班费与 AA 分账、体测成绩、考试倒计时 | 纯前端计算 |
-| **开发者与效率** | 开发者编码/哈希工具箱、时间戳转换、文本整理、二维码生成与解码、网页转 Android APK 工程、大学生官方导航、功能许愿池 | 纯前端 + 可选 EdgeOne AI 代理 |
+| **文件与 PDF** | PDF 合并/拆分（`/tools/pdf-merge-split`）、压缩（`/tools/pdf-compress`）、课件拼版（`/tools/pdf-nup`）、PDF 转 Word（`/tools/pdf-to-word`）、PPTX 图片瘦身（`/tools/ppt-slim`）、PPT 图片提取（`/tools/ppt-extract`） | 浏览器本地处理（可选 `VITE_OFFICE_API_URL` 在线上站未配置） |
+| **图片与报名** | 证件照改底色/体检（`/tools/id-photo`）、图片精准压缩至目标 KB（`/tools/image-compress`）、AI 超清修复（`/tools/ai-upscaler`）、A4 证件拼版、批量 OCR（`/tools/ocr`） | 浏览器 Canvas / WASM / ONNX 本地推理，原图不上传 |
+| **学习与写作** | 手写模拟生成、课程表与 ICS 导出、答辩 PPT 大纲生成、DOCX 格式检查、GB/T 7714 参考文献格式化（`/tools/references`）、流程图 | 浏览器本地引擎 |
+| **校园计算** | 期末成绩反推与 GPA（`/tools/grades`，内置 5 种常见分制）、四六级估分、宿舍限电、实习个税、助学贷款、班费与 AA 分账、体测成绩 | 纯前端计算，不上传成绩 |
+| **表格与开发者** | Excel 按表头合并（`/tools/sheets`）、按列拆表（`/tools/excel-split`）、JSON/SQL 互转、新机验机（`/tools/device-check`）、网页转 APK 模板打包 | 纯前端本地处理（`web-to-apk` 需下载同源模板） |
 
-实际可用功能和处理边界以每个工具页面的说明为准。部分在线或 AI 功能可能需要网络；请勿将“多数文件功能本地处理”误解为所有服务均完全离线运行。
+## 如实说明：什么是本地，什么会联网
+
+完整说明见 [novip.site/security](https://novip.site/security) ：
+
+- **不上传用户文件内容**：文档、照片、表格、文本与成绩试算在当前浏览器标签页内存中处理并导出；免登录、无下载水印。
+- **会发起网络请求的场景**：
+  1. 首次打开页面加载脚本、样式、字体（`/fonts/`）、Web 转 APK 模板（约 128 KB）以及主动点击「加载示例」时的示例文件（`/samples/`）；
+  2. **本地冷启动抓包已验证**（2026-12-22，未产生外域请求，仅下载同源静态运行库/模型）：
+     - `/tools/ocr`：下载 `/ocr/worker.min.js`、`tesseract-core-simd-lstm.wasm.js` 与 `chi_sim`/`eng` 语言包；
+     - `/tools/ai-upscaler`（2× 示例）：下载 `/ai-upscaler/ort/` 与 `2x-nomos-compact-fp16.onnx`；
+     - `/tools/id-photo`（蓝底抠图）：下载 `/ai-upscaler/ort/` 与 `modnet-portrait-fp16.onnx`；
+     - `/tools/pdf-to-word`（单栏通知示例）：仅下载示例 PDF，无外域上传；
+     - 注：同源缺失时的 GitHub Releases 回落路径与 PDF 复杂字库/扫描件 OCR 分支为源码核实，本次未触发。
+  3. 匿名访问统计（`/api/analytics/collect`）：仅上报事件类型、白名单工具 ID、脱敏路径、服务端 HMAC 哈希访客标识及白名单错误类别（`input`/`network`/`app`），**不含文件名、表单输入或文件内容**；遵守 DNT/GPC，可在 `/stats` 关闭。
+- **离线边界**：Web 版 `sw.js` 仅在 HTTPS 下注册，安装时只预缓存 manifest 与 3 个 logo，导航时仅缓存首页 `/index.html`，**不会预缓存全部工具、字体、OCR 或 AI 模型**；完整离线请使用 Android 离线版。
+- **重要提醒**：涉及学号前导零（Excel 合并前先设文本列、合并后抽查）、GPA、论文格式、税务和官方证件照审核的结果，提交前请保留原件并对照官方规则人工核对。
 
 ---
 
@@ -55,10 +72,10 @@ NOVIP 是面向大学生日常学习与校园生活的免费工具站（NOVIP 2.
 
 | 层级 | 核心技术 | 说明 |
 |---|---|---|
-| **前端框架** | React 19、TypeScript 5、Vite 6 | 路由按需拆包，内置 ES5 启动兜底保护（`index.html`） |
-| **端侧引擎** | `pdfjs-dist`、`pdf-lib`、`@pdfme/*`、`tesseract.js`、`xlsx`、`docx`、`pptxgenjs`、`jspdf`、`mermaid` | PDF 渲染/编辑、OCR、表格与 Office 生成均在端侧运行 |
-| **边缘函数（可选）** | EdgeOne Pages Functions（`edge-functions/api/`） | 提供同域限流 AI 对话代理与匿名轻量统计聚合 |
-| **保真后端（可选）** | FastAPI + LibreOffice（`backend/`） | 独立容器化转换服务，含宏/外部实体/DDE 拦截与资源限制 |
+| **前端框架** | React 19、TypeScript 5、Vite 6 | 路由与语言包按需拆包，内置 ES5 启动兜底保护（`index.html`） |
+| **端侧引擎** | `pdfjs-dist`、`pdf-lib`、`tesseract.js`、`onnxruntime-web`、`xlsx`、`docx`、`pptxgenjs`、`jspdf`、`mermaid` | PDF 渲染/编辑、OCR、ONNX 推理、表格与 Office 生成均在端侧运行 |
+| **边缘函数（可选）** | EdgeOne Pages Functions（`edge-functions/api/`） | 匿名轻量统计聚合、社群配置与小程序合规校验接口（Web 端不调用合规校验） |
+| **保真后端（可选）** | FastAPI + LibreOffice（`backend/`） | 独立容器化转换服务（生产站未启用），含宏/外部实体/DDE 拦截与资源限制 |
 | **质量门禁** | Node `--test`、ESLint 10、`tsc -b`、Gitleaks、SEO 预渲染校验 | 覆盖单元测试、Edge 函数测试、构建及深链 SEO 校验 |
 
 ### 目录结构
@@ -73,7 +90,7 @@ novip-open/
 │   ├── i18n/                    # 中英双语支持
 │   ├── analytics/               # 隐私友好本地与匿名统计模块
 │   └── motion/                  # 动效原语与无障碍交互组件
-├── edge-functions/api/          # 可选 EdgeOne 边缘接口（AI 代理 / 统计）
+├── edge-functions/api/          # 可选 EdgeOne 边缘接口
 ├── backend/                     # 可选 FastAPI + LibreOffice 容器化保真服务
 ├── scripts/                     # 资源恢复、OCR/PDF.js 准备、SEO 生成与校验脚本
 ├── tests/                       # Node 原生测试套件（*.test.ts / analytics.test.mjs）
@@ -107,19 +124,19 @@ npm run verify:seo
 python3 -m py_compile backend/service.py
 ```
 
-> **资产回收说明：** 部分第三方资产和品牌素材未提交到仓库（`package.json` 通过 `file:vendor/xlsx-0.20.3.tgz` 引用 SheetJS，而生产字体、Logo、作者二维码需通过 `node scripts/recover-assets.mjs` 从白名单源按 `package-lock.json` 的 `sha512` 校验回收），因此**直接运行 `npm ci` 会失败**。完整静态构建与发布门禁（`node scripts/verify-build.mjs dist`）流程请参阅 [docs/BUILD.md](docs/BUILD.md)。
+> **资产回收说明：** 部分第三方资产和品牌素材未提交到仓库（`package.json` 通过 `file:vendor/xlsx-0.20.3.tgz` 引用 SheetJS，生产字体、Logo、作者二维码需通过 `node scripts/recover-assets.mjs` 校验回收）。完整静态构建与发布门禁（`node scripts/verify-build.mjs dist`）请参阅 [docs/BUILD.md](docs/BUILD.md)。
 
 ---
 
 ## 隐私、安全和部署
 
-- 文件处理默认优先使用浏览器本地能力；上传文件前请阅读对应工具页面的隐私说明。
-- 本仓库是**不含历史提交的源码快照**：线上生产站点的部署配置、CI 部署凭据与开发历史保留在私有开发仓中，本仓库不直接触发生产部署。部署到自有托管环境请参见 [docs/BUILD.md](docs/BUILD.md) 与 [backend/README.md](backend/README.md)。
+- 文件处理默认优先使用浏览器本地能力；上传文件前请阅读对应工具页及 [novip.site/security](https://novip.site/security)。
+- 本仓库是**不含历史提交的源码快照**：线上生产站点的部署配置、CI 部署凭据与开发历史保留在私有开发仓中。部署到自有托管环境请参见 [docs/BUILD.md](docs/BUILD.md) 与 [backend/README.md](backend/README.md)。
 - 安全边界与漏洞反馈请查看 [SECURITY.md](SECURITY.md)。
 
 ## License
 
-本项目应用代码采用 [MIT License](LICENSE) 开源。`public/fonts/` 下的字体二进制文件按 SIL OFL 1.1 等各自协议单独许可，第三方组件许可清单见 [public/third-party-notices.txt](public/third-party-notices.txt) 与 [public/fonts/NOTICE.txt](public/fonts/NOTICE.txt)。
+本项目应用代码采用 [MIT License](LICENSE) 开源。`public/fonts/` 下的字体二进制文件按 **SIL OFL 1.1** 等各自协议单独许可，第三方组件许可清单见 [public/third-party-notices.txt](public/third-party-notices.txt) 与 [public/fonts/NOTICE.txt](public/fonts/NOTICE.txt)。
 
 ---
 
