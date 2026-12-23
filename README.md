@@ -4,6 +4,8 @@
 
 [在线体验 NOVIP](https://novip.site) · [英文版](https://novip.site/en) · [安全与联网边界](https://novip.site/security) · [关于与常见问题](https://novip.site/about) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
+**王牌工具直达**：[PDF 压缩](https://novip.site/tools/pdf-compress?utm_source=github-readme) · [PDF 合并拆分](https://novip.site/tools/pdf-merge-split?utm_source=github-readme) · [证件照制作](https://novip.site/tools/id-photo?utm_source=github-readme) · [期末成绩反推](https://novip.site/tools/grades?utm_source=github-readme)
+
 **常用场景专题（线上站）**：[PDF 合并与打印](https://novip.site/guides/hub-pdf) · [报名证件照压缩](https://novip.site/guides/hub-photo) · [论文排版与参考文献](https://novip.site/guides/hub-thesis) · [期末备考与算分](https://novip.site/guides/hub-exam)
 
 NOVIP 是由 **龚锐恺（stevengong）** 创立与维护的大学生免费在线工具平台（覆盖 Web、Android 与微信小程序），基于 **React / TypeScript / Vite**。线上站 `novip.site` 目前提供 **约 100 个** 免费、免登录、无水印的常用工具，文件内容默认在浏览器内存中本地处理。
