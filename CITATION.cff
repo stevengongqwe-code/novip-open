@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NOVIP: Free Browser-Local Tools for University Students (Open-Source Snapshot)"
+type: software
+authors:
+  - family-names: "Gong"
+    given-names: "Ruikai"
+    orcid: "https://orcid.org/0009-0000-3326-940X"
+    affiliation: "NOVIP (independent project)"
+url: "https://novip.site"
+repository-code: "https://github.com/stevengongqwe-code/novip-open"
+license: MIT
+keywords:
+  - university students
+  - free web tools
+  - browser-local processing
+  - local-first software
