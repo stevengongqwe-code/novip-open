@@ -1,0 +1,34 @@
+{
+  "title": "NOVIP: Free Browser-Local Tools for University Students (Open-Source Snapshot)",
+  "description": "Open-source snapshot of NOVIP, a free no-login no-watermark web toolkit for university students. Tools process files locally in the browser first. Live site: https://novip.site",
+  "creators": [
+    {
+      "name": "Gong, Ruikai",
+      "affiliation": "NOVIP (independent project)",
+      "orcid": "0009-0000-3326-940X"
+    }
+  ],
+  "keywords": [
+    "university students",
+    "free web tools",
+    "browser-local processing",
+    "local-first software",
+    "PDF tools",
+    "campus productivity"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://novip.site",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25662596",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}
