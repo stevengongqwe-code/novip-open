@@ -1,5 +1,7 @@
 # NOVIP（No VIP）· 大学生免费工具箱
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25662981.svg)](https://doi.org/10.5281/zenodo.25662981)
+
 **大学生，别花冤枉钱。**
 
 [在线体验 NOVIP](https://novip.site) · [英文版](https://novip.site/en) · [安全与联网边界](https://novip.site/security) · [关于与常见问题](https://novip.site/about) · [构建说明](docs/BUILD.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
@@ -143,3 +145,9 @@ python3 -m py_compile backend/service.py
 ---
 
 如果 NOVIP 对你有帮助，欢迎给公开源码仓库一个 **Star**，或通过 [CONTRIBUTING.md](CONTRIBUTING.md) 提交改进与需求建议。
+
+## 引用 / Citation
+
+- 软件存档（Software archive）: Gong, Ruikai (2026). *NOVIP: Free Browser-Local Tools for University Students (Open-Source Snapshot)*. Zenodo. https://doi.org/10.5281/zenodo.25662981
+- 工具数据集（Tool dataset）: Gong, Ruikai (2026). *Browser-Local Free Tools for University Students: A Structured Dataset of 106 Campus Web Tools (December 2026)*. Zenodo. https://doi.org/10.5281/zenodo.25662596
+- ORCID: https://orcid.org/0009-0000-3326-940X
