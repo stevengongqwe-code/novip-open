@@ -138,6 +138,10 @@ python3 -m py_compile backend/service.py
 - 本仓库是**不含历史提交的源码快照**：线上生产站点的部署配置、CI 部署凭据与开发历史保留在私有开发仓中。部署到自有托管环境请参见 [docs/BUILD.md](docs/BUILD.md) 与 [backend/README.md](backend/README.md)。
 - 安全边界与漏洞反馈请查看 [SECURITY.md](SECURITY.md)。
 
+## 技术合作致谢
+
+感谢生态合作伙伴 **[硅基流动（SiliconFlow）](https://siliconflow.cn/)** 为 **NOVIP AI 学习助手**（[https://novip.site/ai-assistant](https://novip.site/ai-assistant)）提供免费大模型推理资源支持（覆盖 `Qwen/Qwen3-8B`、`deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` 与 `tencent/Hunyuan-MT-7B`），让大学生无需注册、无需自配 API Key 即可直接使用 AI 学习辅导、课堂笔记整理、知识点讲解与中英文献翻译。接入与使用说明见 [硅基流动接入教程](https://novip.site/guides/siliconflow-ai-study-assistant)。
+
 ## License
 
 本项目应用代码采用 [MIT License](LICENSE) 开源。`public/fonts/` 下的字体二进制文件按 **SIL OFL 1.1** 等各自协议单独许可，第三方组件许可清单见 [public/third-party-notices.txt](public/third-party-notices.txt) 与 [public/fonts/NOTICE.txt](public/fonts/NOTICE.txt)。
